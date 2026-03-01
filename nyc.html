@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYC: Emir & Zeyno Final Strategy</title>
+    <style>
+        :root { --bg: #0d1117; --card: #161b22; --text: #c9d1d9; --accent: #58a6ff; --gold: #d4af37; --warn: #f85149; }
+        body { font-family: -apple-system, system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+        .container { max-width: 480px; margin: auto; }
+        header { border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 20px; text-align: center; }
+        h1 { margin: 0; font-size: 1.1rem; letter-spacing: 2px; color: var(--accent); }
+        .nav { display: flex; overflow-x: auto; gap: 8px; margin-bottom: 20px; padding-bottom: 10px; scrollbar-width: none; }
+        .nav-btn { background: var(--card); border: 1px solid #30363d; color: var(--text); padding: 10px 18px; border-radius: 8px; cursor: pointer; white-space: nowrap; font-size: 0.85rem; }
+        .nav-btn.active { background: var(--accent); color: white; border-color: var(--accent); font-weight: bold; }
+        .card { background: var(--card); border-radius: 12px; padding: 20px; border: 1px solid #30363d; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+        .slot { margin-bottom: 18px; padding-left: 12px; border-left: 2px solid #30363d; }
+        .slot-time { color: var(--accent); font-size: 0.7rem; font-weight: bold; text-transform: uppercase; display: block; margin-bottom: 4px; }
+        .slot-desc { font-size: 0.95rem; line-height: 1.5; }
+        .logic-box { background: rgba(88, 166, 255, 0.05); border: 1px solid rgba(88, 166, 255, 0.2); padding: 12px; border-radius: 8px; margin-top: 20px; font-size: 0.85rem; }
+        .special-tag { color: var(--gold); font-weight: bold; border: 1px solid var(--gold); padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; margin-left: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>NYC STRATEGIC OPERATION</h1>
+        <small style="color: var(--low)">EMIR & ZEYNO | MAYIS 2026</small>
+    </header>
+    <div class="nav" id="dayNav"></div>
+    <div id="dayContent" class="card"></div>
+</div>
+
+<script>
+    const plan = [
+        {
+            day: 1, date: "23 MAYIS CUMARTESİ",
+            slots: [
+                { time: "10:55", desc: "JFK Varış & Otele Yerleşme." },
+                { time: "ÖĞLE", desc: "West Village: Rhythm Zero (Coconut Matcha) & Strand Bookstore seansı." },
+                { time: "AKŞAM", desc: "ALADDIN Broadway Show (New Amsterdam Theatre). <span class='special-tag'>Kritik</span>" },
+                { time: "GECE", desc: "L’Industrie Pizza (Fig Jam & Bacon slice mutlaka!)." }
+            ],
+            logic: "İniş günü Broadway ile 'vibe'ı yakalayıp jet-lag'i kırmak en rasyonel başlangıçtır."
+        },
+        {
+            day: 2, date: "24 MAYIS PAZAR",
+            slots: [
+                { time: "SABAH", desc: "Grand Bazaar NYC (Vintage denim & antik kamera avı)." },
+                { time: "ÖĞLE", desc: "The MET: Mısır/Heykel galerileri & Central Park sandal keyfi." },
+                { time: "AKŞAM", desc: "Bánh Anh Em (Vietnam) veya Her Name is Han (Kore)." }
+            ],
+            logic: "Pazar günü Grand Bazaar operasyonu, New York'un yerel ruhunu analiz etmek için şarttır."
+        },
+        {
+            day: 3, date: "25 MAYIS PAZARTESİ",
+            slots: [
+                { time: "SABAH", desc: "MEMORIAL DAY: Manhattan'dan kaçış. La Bicyclette Bakery (Greenpoint)." },
+                { time: "ÖĞLE", desc: "Noguchi Museum & Brooklyn Heights Promenade yürüyüşü." },
+                { time: "AKŞAM", desc: "El Pingüino (Oyster & Dirty Martini) veya River Café." }
+            ],
+            logic: "Resmi tatilde Manhattan kilitlenir; Brooklyn'in yatay mimarisine sığınmak stratejiktir."
+        },
+        {
+            day: 4, date: "26 MAYIS SALI",
+            slots: [
+                { time: "SABAH", desc: "SoHo Alışverişi: La Cabra (Cardamom Bun) & 12 Matcha." },
+                { time: "ÖĞLE", desc: "The RealReal & Dashwood Books (Sanat kitapları)." },
+                { time: "AKŞAM", desc: "Comedy Cellar (Stand-up) & Dame (İngiliz Deniz Ürünleri)." }
+            ],
+            logic: "Hafta içi SoHo butikleri daha verimlidir; Comedy Cellar için rezervasyon kontrolü!"
+        },
+        {
+            day: 5, date: "27 MAYIS ÇARŞAMBA",
+            slots: [
+                { time: "SABAH", desc: "BAYRAM: Apollo Bagels (Lox Bagel) & The Cloisters Manastırı." },
+                { time: "ÖĞLE", desc: "Fort Tryon Park'ta Hudson manzaralı kitap okuma seansı." },
+                { time: "AKŞAM", desc: "Cervos (Orange Wine & Spanish Seafood) veya Eel Bar." }
+            ],
+            logic: "Bayram sabahını şehrin en kuzeyinde, tam izolasyon içinde geçirmek Zeyno'yu mutlu eder."
+        },
+        {
+            day: 6, date: "28 MAYIS PERŞEMBE",
+            slots: [
+                { time: "SABAH", desc: "WOODBURY COMMON Operasyonu. (Hafif Luxury Alışveriş)." },
+                { time: "AKŞAM", desc: "Şehre dönüş. Bridges (Menünün orta kısmını komple sipariş et!)." },
+                { time: "GECE", desc: "Smithereens (Celery ice cream float ile final)." }
+            ],
+            logic: "Woodbury 'yanar' dediğin için bu günü tamamen verimli alışverişe ayırdık."
+        },
+        {
+            day: 7, date: "29 MAYIS CUMA",
+            slots: [
+                { time: "SABAH", desc: "Steve Maxwell’s veya Main Drag Music (Drum Shop turu)." },
+                { time: "ÖĞLE", desc: "Pop Up Bagels (Stok yapma) & Son LES yürüyüşü." },
+                { time: "16:30", desc: "JFK'ye transfer (19:50 Uçuşu)." }
+            ],
+            logic: "Uçuştan önce davul dükkanlarını gezmek ve bagel stoklamak en rasyonel vedadır."
+        }
+    ];
+
+    const nav = document.getElementById('dayNav');
+    const content = document.getElementById('dayContent');
+
+    function render(i) {
+        const d = plan[i];
+        let slotsHtml = d.slots.map(s => `
+            <div class="slot">
+                <span class="slot-time">${s.time}</span>
+                <div class="slot-desc">${s.desc}</div>
+            </div>
+        `).join('');
+        
+        content.innerHTML = `
+            <div style="margin-bottom:20px; color: var(--accent); font-weight:bold;">${d.date}</div>
+            ${slotsHtml}
+            <div class="logic-box"><strong>RASYONEL ANALİZ:</strong> ${d.logic}</div>
+        `;
+        document.querySelectorAll('.nav-btn').forEach((b, idx) => b.classList.toggle('active', idx === i));
+    }
+
+    plan.forEach((p, i) => {
+        const b = document.createElement('button');
+        b.className = 'nav-btn';
+        b.innerText = `GÜN ${p.day}`;
+        b.onclick = () => render(i);
+        nav.appendChild(b);
+    });
+    render(0);
+</script>
+</body>
+</html>
